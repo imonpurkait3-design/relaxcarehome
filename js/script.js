@@ -6,7 +6,7 @@
   'use strict';
 
   const WHATSAPP_NUMBER = '918637823089';
-  const GOOGLE_REVIEWS_URL = 'https://www.google.com/search?q=RelaxCare+Home+Massage+Kalyani+reviews';
+  const GOOGLE_REVIEWS_URL = 'https://g.page/r/CWT4fThixD1mEAI/review';
 
   // ---------------- Review Suggestion Templates ----------------
   const REVIEW_TEMPLATES = {
@@ -100,6 +100,27 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
+  // ---------------- Fast, accessible entrance transitions ----------------
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if ('IntersectionObserver' in window && !reducedMotion) {
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -24px 0px' });
+
+    document.body.classList.add('motion-ready');
+    document.querySelectorAll(
+      '.section-header, .service-card, .privacy-card, .testimonial-card, .review-helper-inner, .cta-inner'
+    ).forEach((element) => {
+      element.classList.add('reveal-on-scroll');
+      revealObserver.observe(element);
+    });
+  }
+
   // ---------------- Mobile Menu ----------------
   const mobileMenuBtn = document.getElementById('mobileMenuBtn');
   const mobileDrawer = document.getElementById('mobileDrawer');
@@ -168,17 +189,20 @@
   if (copyReviewBtn) {
     copyReviewBtn.addEventListener('click', async () => {
       const textToCopy = REVIEW_TEMPLATES[activeReviewKey] || REVIEW_TEMPLATES.relaxing;
+      window.open(GOOGLE_REVIEWS_URL, '_blank', 'noopener,noreferrer');
       try {
-        await copyTextToClipboard(textToCopy);
-        if (copyReviewLabel) copyReviewLabel.textContent = 'Copied! Opening Google Reviews...';
+        const copied = await copyTextToClipboard(textToCopy);
+        if (!copied) {
+          showToast('Could not copy the review text. You can still write your review on Google.');
+          return;
+        }
+        if (copyReviewLabel) copyReviewLabel.textContent = 'Copied!';
         showToast('Review text copied to clipboard!');
         setTimeout(() => {
-          window.open(GOOGLE_REVIEWS_URL, '_blank', 'noopener,noreferrer');
-          if (copyReviewLabel) copyReviewLabel.textContent = 'Copy & Open Google Reviews';
-        }, 650);
+          if (copyReviewLabel) copyReviewLabel.textContent = 'Copy & Open Google Review Form';
+        }, 1800);
       } catch (err) {
-        showToast('Opening Google Reviews...');
-        window.open(GOOGLE_REVIEWS_URL, '_blank', 'noopener,noreferrer');
+        showToast('Could not copy the review text. You can still write your review on Google.');
       }
     });
   }

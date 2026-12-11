@@ -14,4 +14,4 @@ Complete static website package for **RelaxCare Home Massage** (Kalyani, Kolkata
 
 ## Easy Customization
 - **WhatsApp Number:** Edit `WHATSAPP_NUMBER` at the top of `js/script.js` (currently `918637823089`).
-- **Google Reviews Direct Link:** Replace `GOOGLE_REVIEWS_URL` in `js/script.js` and `#googleReviewDirectLink` in `index.html` with your exact Google Business Profile review link.
+- **Google Reviews Direct Link:** The review helper opens the Google review form at `https://g.page/r/CWT4fThixD1mEAI/review`; update the URL in `js/script.js` and `index.html` if it changes.
